@@ -1,0 +1,107 @@
+{
+  "holdout": {
+    "source": "https://github.com/openai/grade-school-math",
+    "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+    "license": "MIT",
+    "split": "test",
+    "source_file": "grade_school_math/data/test.jsonl",
+    "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "exclusion_train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "eligible": 935,
+    "seed": 2029,
+    "count": 935,
+    "pairs_sha256": "a5d9a809fa3e21ad0a0cc07f854591edae0edcad62692332c82c74f304ca0e7a",
+    "excluded_holdout_sha256": "e0870b6ee63344d2b61fc93d7364921c1b48932ebc87fb03d1ac715b5e2fcf6c"
+  },
+  "checkpoint_metrics": {
+    "sft512": {
+      "samples": 935,
+      "correct": 561,
+      "strict_correct": 561,
+      "parsed": 924,
+      "truncated": 8
+    },
+    "sft512_grpo42": {
+      "samples": 935,
+      "correct": 557,
+      "strict_correct": 557,
+      "parsed": 924,
+      "truncated": 10
+    },
+    "sft512_grpo43": {
+      "samples": 935,
+      "correct": 559,
+      "strict_correct": 559,
+      "parsed": 925,
+      "truncated": 8
+    },
+    "sft2048": {
+      "samples": 935,
+      "correct": 565,
+      "strict_correct": 565,
+      "parsed": 919,
+      "truncated": 12
+    },
+    "sft2048_grpo42": {
+      "samples": 935,
+      "correct": 569,
+      "strict_correct": 569,
+      "parsed": 923,
+      "truncated": 9
+    },
+    "sft2048_grpo43": {
+      "samples": 935,
+      "correct": 561,
+      "strict_correct": 561,
+      "parsed": 924,
+      "truncated": 10
+    }
+  },
+  "paired_counts": {
+    "sft512_to_grpo42": {
+      "delta_correct": -4,
+      "fixed": 30,
+      "regressed": 34
+    },
+    "sft512_to_grpo43": {
+      "delta_correct": -2,
+      "fixed": 26,
+      "regressed": 28
+    },
+    "grpo_seed42_to_43": {
+      "delta_correct": 2,
+      "fixed": 31,
+      "regressed": 29
+    },
+    "sft512_to_sft2048": {
+      "delta_correct": 4,
+      "fixed": 104,
+      "regressed": 100
+    },
+    "sft2048_to_grpo42": {
+      "delta_correct": 4,
+      "fixed": 35,
+      "regressed": 31
+    },
+    "grpo512_to_grpo2048": {
+      "delta_correct": 12,
+      "fixed": 104,
+      "regressed": 92
+    },
+    "sft2048_to_grpo43": {
+      "delta_correct": -4,
+      "fixed": 32,
+      "regressed": 36
+    },
+    "grpo2048_seed42_to_43": {
+      "delta_correct": -8,
+      "fixed": 30,
+      "regressed": 38
+    },
+    "grpo512_to_grpo2048_seed43": {
+      "delta_correct": 2,
+      "fixed": 108,
+      "regressed": 106
+    }
+  }
+}

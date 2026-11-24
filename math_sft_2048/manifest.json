@@ -1,0 +1,28 @@
+{
+  "dataset": "GSM8K",
+  "split": "train",
+  "source": "https://github.com/openai/grade-school-math",
+  "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "source_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "excluded_sets": {
+    "probe": {
+      "count": 64,
+      "sha256": "8dafcd7ccd30f3a1cc18da0f09a71780dea4f5c2e95477bc5f10a5eb05ed22e0"
+    },
+    "train": {
+      "count": 512,
+      "sha256": "034e29520b683c132c9228c66697d9bf7cb83af1863d2aebbd8acfafe8763b10"
+    }
+  },
+  "license": "MIT",
+  "seed": 64,
+  "count": 2048,
+  "max_tokens": 512,
+  "max_answer_tokens": 224,
+  "train_sha256": "3eae2ff0002d181984b65a12c01dfeffd9431a196ef11237a8dc2e81135265a8",
+  "filtered_before_quota": {
+    "overlap": 191,
+    "too_long": 22
+  }
+}

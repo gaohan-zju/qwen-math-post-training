@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/openai/grade-school-math",
+  "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+  "license": "MIT",
+  "split": "test",
+  "source_file": "grade_school_math/data/test.jsonl",
+  "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "exclusion_train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "eligible": 1063,
+  "seed": 2028,
+  "count": 128,
+  "pairs_sha256": "3f458523c51ec87a88257d66bcffe48864b6fc45f1289c6c34472e672201d136",
+  "excluded_holdout_sha256": "9f46a50d5b8fa389a946fa9b28134697bcfdcddf07d5b964e5beb643ace1b107"
+}

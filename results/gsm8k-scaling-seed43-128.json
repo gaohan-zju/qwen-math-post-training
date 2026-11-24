@@ -1,0 +1,401 @@
+{
+  "training": {
+    "stage": "train",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "dataset": {
+      "dataset": "GSM8K",
+      "source": "https://github.com/openai/grade-school-math",
+      "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+      "license": "MIT",
+      "source_file": "grade_school_math/data/train.jsonl",
+      "source_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "source_total": 7473,
+      "eligible": 7473,
+      "seed": 42,
+      "sets": {
+        "probe": {
+          "count": 64,
+          "sha256": "8dafcd7ccd30f3a1cc18da0f09a71780dea4f5c2e95477bc5f10a5eb05ed22e0"
+        },
+        "train": {
+          "count": 512,
+          "sha256": "034e29520b683c132c9228c66697d9bf7cb83af1863d2aebbd8acfafe8763b10"
+        }
+      }
+    },
+    "seed": 43,
+    "group_size": 4,
+    "answer_format": "explicit",
+    "max_new_tokens": 256,
+    "max_prompts": 256,
+    "settings": {
+      "lr": 5e-06,
+      "beta": 0.02,
+      "clip": 0.2,
+      "updates_per_group": 2,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "lora_targets": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "rollouts": {
+      "groups": 47,
+      "all_wrong": 6,
+      "mixed": 32,
+      "all_correct": 9,
+      "mixed_fraction": 0.6808510638297872,
+      "parsed_answers": 185,
+      "correct_answers": 107,
+      "truncated_answers": 1,
+      "total_answers": 188,
+      "mean_completion_tokens": 89.83510638297872
+    },
+    "requested_updates": 64,
+    "updates": 64,
+    "changed_adapter_tensors": 112,
+    "checkpoints": {
+      "8": "7635e96f913ae1a80e5f12f4b6d042b71fba18bd810d903cb8fa3cb458480e23",
+      "32": "4d79acbee8b339f976ea50191bafb964439e60f70d8dedadacc85ef24aab1a01",
+      "64": "10c1eed4e1b968d5cd3b710d3ef589fec2f42f71bfec08d044c0aceeb3329adf"
+    },
+    "first_mixed_id": "gsm8k-train-00984",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "dtype": "torch.bfloat16",
+    "torch_version": "2.5.1+cu124",
+    "peak_allocated_mib": 4353.88,
+    "seconds": 243.53,
+    "initial_math_sft": {
+      "adapter_sha256": "2ef2d85eddea905967b20333cfbbc92641589313802392f559fb08af3153daba",
+      "steps": 1024,
+      "samples_seen": 2048,
+      "train_sha256": "3eae2ff0002d181984b65a12c01dfeffd9431a196ef11237a8dc2e81135265a8",
+      "merged_dtype": "torch.bfloat16"
+    }
+  },
+  "evaluation": {
+    "protocol": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "prompt_sha256": "e11a2f54e1d585c1abd231a9076e048c041633b3f9af1bb5bc74efe83bccdf9c",
+      "holdout": {
+        "source": "https://github.com/openai/grade-school-math",
+        "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+        "license": "MIT",
+        "split": "test",
+        "source_file": "grade_school_math/data/test.jsonl",
+        "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+        "exclusion_train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+        "eligible": 1063,
+        "seed": 2028,
+        "count": 128,
+        "pairs_sha256": "3f458523c51ec87a88257d66bcffe48864b6fc45f1289c6c34472e672201d136",
+        "excluded_holdout_sha256": "9f46a50d5b8fa389a946fa9b28134697bcfdcddf07d5b964e5beb643ace1b107"
+      },
+      "evaluator_sha256": "a17bdf520fa986c8f6b18e35e5af52936fdfa02b5496006df2dfca1214dfe685",
+      "scorer_sha256": "522094615cba4cbed2ebdf8ca08777e6a03313d7499211a67af694890307bc25",
+      "generation_sha256": "b86d8995d8d14810fedabfcbde08d12ee01331fe9e9c969c4c770eb94cbe8298",
+      "max_new_tokens": 256,
+      "batch_size": 8,
+      "decoding": "greedy",
+      "dtype": "torch.bfloat16",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "torch": "2.5.1+cu124",
+      "transformers": "4.51.3",
+      "peft": "0.15.2"
+    },
+    "checkpoint_metrics": {
+      "sft512": {
+        "samples": 128,
+        "correct": 77,
+        "strict_correct": 77,
+        "parsed": 127,
+        "truncated": 1
+      },
+      "sft512_grpo42": {
+        "samples": 128,
+        "correct": 81,
+        "strict_correct": 81,
+        "parsed": 127,
+        "truncated": 1
+      },
+      "sft512_grpo43": {
+        "samples": 128,
+        "correct": 78,
+        "strict_correct": 78,
+        "parsed": 127,
+        "truncated": 1
+      },
+      "sft2048": {
+        "samples": 128,
+        "correct": 73,
+        "strict_correct": 73,
+        "parsed": 128,
+        "truncated": 0
+      },
+      "sft2048_grpo42": {
+        "samples": 128,
+        "correct": 83,
+        "strict_correct": 83,
+        "parsed": 128,
+        "truncated": 0
+      },
+      "sft2048_grpo43": {
+        "samples": 128,
+        "correct": 77,
+        "strict_correct": 77,
+        "parsed": 128,
+        "truncated": 1
+      }
+    },
+    "comparisons": {
+      "sft512_to_grpo42": {
+        "delta_correct": 4,
+        "fixed": [
+          "gsm8k-test-00373",
+          "gsm8k-test-00417",
+          "gsm8k-test-00573",
+          "gsm8k-test-00558",
+          "gsm8k-test-00099",
+          "gsm8k-test-00997",
+          "gsm8k-test-01084",
+          "gsm8k-test-00245",
+          "gsm8k-test-00951"
+        ],
+        "regressed": [
+          "gsm8k-test-00272",
+          "gsm8k-test-00886",
+          "gsm8k-test-00310",
+          "gsm8k-test-00202",
+          "gsm8k-test-00737"
+        ]
+      },
+      "sft512_to_grpo43": {
+        "delta_correct": 1,
+        "fixed": [
+          "gsm8k-test-00373",
+          "gsm8k-test-00573",
+          "gsm8k-test-00631",
+          "gsm8k-test-00095",
+          "gsm8k-test-01084",
+          "gsm8k-test-01111"
+        ],
+        "regressed": [
+          "gsm8k-test-00272",
+          "gsm8k-test-01169",
+          "gsm8k-test-00886",
+          "gsm8k-test-00202",
+          "gsm8k-test-01029"
+        ]
+      },
+      "grpo_seed42_to_43": {
+        "delta_correct": -3,
+        "fixed": [
+          "gsm8k-test-00631",
+          "gsm8k-test-00310",
+          "gsm8k-test-00095",
+          "gsm8k-test-00737",
+          "gsm8k-test-01111"
+        ],
+        "regressed": [
+          "gsm8k-test-00417",
+          "gsm8k-test-01169",
+          "gsm8k-test-00558",
+          "gsm8k-test-00099",
+          "gsm8k-test-00997",
+          "gsm8k-test-00245",
+          "gsm8k-test-00951",
+          "gsm8k-test-01029"
+        ]
+      },
+      "sft512_to_sft2048": {
+        "delta_correct": -4,
+        "fixed": [
+          "gsm8k-test-00373",
+          "gsm8k-test-00417",
+          "gsm8k-test-00503",
+          "gsm8k-test-00928",
+          "gsm8k-test-00631",
+          "gsm8k-test-00558",
+          "gsm8k-test-00659",
+          "gsm8k-test-00257",
+          "gsm8k-test-00475",
+          "gsm8k-test-00861",
+          "gsm8k-test-01084",
+          "gsm8k-test-00951",
+          "gsm8k-test-01094"
+        ],
+        "regressed": [
+          "gsm8k-test-00878",
+          "gsm8k-test-00272",
+          "gsm8k-test-01140",
+          "gsm8k-test-00002",
+          "gsm8k-test-01169",
+          "gsm8k-test-00108",
+          "gsm8k-test-00886",
+          "gsm8k-test-01045",
+          "gsm8k-test-00202",
+          "gsm8k-test-00523",
+          "gsm8k-test-00054",
+          "gsm8k-test-01257",
+          "gsm8k-test-00737",
+          "gsm8k-test-01064",
+          "gsm8k-test-00555",
+          "gsm8k-test-01029",
+          "gsm8k-test-00808"
+        ]
+      },
+      "sft2048_to_grpo42": {
+        "delta_correct": 10,
+        "fixed": [
+          "gsm8k-test-00878",
+          "gsm8k-test-00272",
+          "gsm8k-test-00002",
+          "gsm8k-test-01181",
+          "gsm8k-test-00886",
+          "gsm8k-test-00325",
+          "gsm8k-test-00408",
+          "gsm8k-test-00643",
+          "gsm8k-test-01020",
+          "gsm8k-test-00066",
+          "gsm8k-test-00798"
+        ],
+        "regressed": [
+          "gsm8k-test-00701"
+        ]
+      },
+      "grpo512_to_grpo2048": {
+        "delta_correct": 2,
+        "fixed": [
+          "gsm8k-test-00272",
+          "gsm8k-test-00503",
+          "gsm8k-test-00928",
+          "gsm8k-test-01181",
+          "gsm8k-test-00631",
+          "gsm8k-test-00886",
+          "gsm8k-test-00310",
+          "gsm8k-test-00325",
+          "gsm8k-test-00659",
+          "gsm8k-test-00408",
+          "gsm8k-test-00643",
+          "gsm8k-test-00257",
+          "gsm8k-test-00475",
+          "gsm8k-test-00861",
+          "gsm8k-test-01020",
+          "gsm8k-test-00066",
+          "gsm8k-test-00798",
+          "gsm8k-test-01094"
+        ],
+        "regressed": [
+          "gsm8k-test-01140",
+          "gsm8k-test-00573",
+          "gsm8k-test-01169",
+          "gsm8k-test-00108",
+          "gsm8k-test-01045",
+          "gsm8k-test-00523",
+          "gsm8k-test-00099",
+          "gsm8k-test-00054",
+          "gsm8k-test-01257",
+          "gsm8k-test-00997",
+          "gsm8k-test-01064",
+          "gsm8k-test-00701",
+          "gsm8k-test-00245",
+          "gsm8k-test-00555",
+          "gsm8k-test-01029",
+          "gsm8k-test-00808"
+        ]
+      }
+    },
+    "training_costs": {
+      "sft512": {
+        "sft_samples": 512,
+        "sft_updates": 256,
+        "sft_seconds": 58.93,
+        "sft_peak_allocated_mib": 4968.11
+      },
+      "sft512_grpo42": {
+        "sft_samples": 512,
+        "sft_updates": 256,
+        "sft_seconds": 58.93,
+        "sft_peak_allocated_mib": 4968.11,
+        "grpo_seed": 42,
+        "grpo_updates": 64,
+        "grpo_seconds": 277.08,
+        "grpo_groups": 55,
+        "grpo_mixed_groups": 32,
+        "grpo_answers": 220,
+        "grpo_mean_completion_tokens": 90.90454545454546,
+        "grpo_peak_allocated_mib": 4644.25,
+        "total_training_seconds": 336.01
+      },
+      "sft512_grpo43": {
+        "sft_samples": 512,
+        "sft_updates": 256,
+        "sft_seconds": 58.93,
+        "sft_peak_allocated_mib": 4968.11,
+        "grpo_seed": 43,
+        "grpo_updates": 64,
+        "grpo_seconds": 233.01,
+        "grpo_groups": 44,
+        "grpo_mixed_groups": 32,
+        "grpo_answers": 176,
+        "grpo_mean_completion_tokens": 90.0340909090909,
+        "grpo_peak_allocated_mib": 4343.57,
+        "total_training_seconds": 291.94
+      },
+      "sft2048": {
+        "sft_samples": 2048,
+        "sft_updates": 1024,
+        "sft_seconds": 240.79,
+        "sft_peak_allocated_mib": 5040.79
+      },
+      "sft2048_grpo42": {
+        "sft_samples": 2048,
+        "sft_updates": 1024,
+        "sft_seconds": 240.79,
+        "sft_peak_allocated_mib": 5040.79,
+        "grpo_seed": 42,
+        "grpo_updates": 64,
+        "grpo_seconds": 244.89,
+        "grpo_groups": 45,
+        "grpo_mixed_groups": 32,
+        "grpo_answers": 180,
+        "grpo_mean_completion_tokens": 94.66666666666667,
+        "grpo_peak_allocated_mib": 4218.09,
+        "total_training_seconds": 485.68
+      },
+      "sft2048_grpo43": {
+        "sft_samples": 2048,
+        "sft_updates": 1024,
+        "sft_seconds": 240.79,
+        "sft_peak_allocated_mib": 5040.79,
+        "grpo_seed": 43,
+        "grpo_updates": 64,
+        "grpo_seconds": 243.53,
+        "grpo_groups": 47,
+        "grpo_mixed_groups": 32,
+        "grpo_answers": 188,
+        "grpo_mean_completion_tokens": 89.83510638297872,
+        "grpo_peak_allocated_mib": 4353.88,
+        "total_training_seconds": 484.32
+      }
+    }
+  },
+  "paired_counts": {
+    "sft2048_to_seed43": {
+      "delta_correct": 4,
+      "fixed": 6,
+      "regressed": 2
+    },
+    "sft2048_grpo42_to_seed43": {
+      "delta_correct": -6,
+      "fixed": 4,
+      "regressed": 10
+    }
+  }
+}

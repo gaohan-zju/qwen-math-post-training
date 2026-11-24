@@ -1,0 +1,53 @@
+{
+  "stage": "math-sft",
+  "dataset": {
+    "dataset": "GSM8K",
+    "split": "train",
+    "source": "https://github.com/openai/grade-school-math",
+    "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+    "source_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "excluded_sets": {
+      "probe": {
+        "count": 64,
+        "sha256": "8dafcd7ccd30f3a1cc18da0f09a71780dea4f5c2e95477bc5f10a5eb05ed22e0"
+      },
+      "train": {
+        "count": 512,
+        "sha256": "034e29520b683c132c9228c66697d9bf7cb83af1863d2aebbd8acfafe8763b10"
+      }
+    },
+    "license": "MIT",
+    "seed": 64,
+    "count": 512,
+    "max_tokens": 512,
+    "max_answer_tokens": 224,
+    "train_sha256": "8f3b5a0a9cf8c2c1ee1bcd4cd99a5412ffa9f6c40e0c4d3f6ae37177c39b13e4",
+    "filtered_before_quota": {
+      "overlap": 47,
+      "too_long": 1
+    }
+  },
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "seed": 42,
+  "lr": 0.0001,
+  "steps": 256,
+  "samples_per_step": 2,
+  "samples_seen": 512,
+  "changed_adapter_tensors": 112,
+  "checkpoints": {
+    "64": "a43236abf5c7920b734e98973c4d9edfebed772e25c809362b4f771310193d2d",
+    "128": "5779315204e4d7dfbfd3f3bf8106dad80b59bc1bd9b899231d8982b08f33c5a5",
+    "256": "7ac0a96bec2c151ada45d64a0cf4d6f188893724c37f908425279467edf48be2"
+  },
+  "training_sample_probe": {
+    "id": "gsm8k-train-06125",
+    "before_loss": 0.7067408561706543,
+    "after_loss": 0.4699764549732208
+  },
+  "dtype": "torch.bfloat16",
+  "seconds": 58.93,
+  "peak_allocated_mib": 4968.11
+}

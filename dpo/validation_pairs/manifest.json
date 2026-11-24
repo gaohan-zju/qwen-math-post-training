@@ -1,0 +1,16 @@
+{
+  "source": "nvidia/HelpSteer2",
+  "revision": "990b2711a36180dd19d9c94b8627844866f8982a",
+  "file": "preference/preference.jsonl.gz",
+  "split": "val",
+  "license": "CC-BY-4.0",
+  "source_sha256": "a5cd48600fb7a330cf0ccc8f59051e24e8f236907c379f42eff1ba18da55204b",
+  "pairs_sha256": "14aee77a120cd4da89bc04958c278727c5c6a8444d19b04acd464fc291a1088c",
+  "pairs": 63,
+  "official_validation_rows": 448,
+  "within_training_topics": 12,
+  "exclusion": "all official train prompts, normalized with NFKC, whitespace and case folding",
+  "minimum_absolute_strength": 2,
+  "max_sequence_tokens": 512,
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+}

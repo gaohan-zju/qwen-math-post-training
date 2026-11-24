@@ -1,0 +1,77 @@
+{
+  "stage": "train",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "dataset": {
+    "dataset": "GSM8K",
+    "source": "https://github.com/openai/grade-school-math",
+    "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+    "license": "MIT",
+    "source_file": "grade_school_math/data/train.jsonl",
+    "source_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "source_total": 7473,
+    "eligible": 7473,
+    "seed": 42,
+    "sets": {
+      "probe": {
+        "count": 64,
+        "sha256": "8dafcd7ccd30f3a1cc18da0f09a71780dea4f5c2e95477bc5f10a5eb05ed22e0"
+      },
+      "train": {
+        "count": 512,
+        "sha256": "034e29520b683c132c9228c66697d9bf7cb83af1863d2aebbd8acfafe8763b10"
+      }
+    }
+  },
+  "seed": 43,
+  "group_size": 4,
+  "answer_format": "explicit",
+  "max_new_tokens": 256,
+  "max_prompts": 256,
+  "settings": {
+    "lr": 5e-06,
+    "beta": 0.02,
+    "clip": 0.2,
+    "updates_per_group": 2,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "lora_targets": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "rollouts": {
+    "groups": 44,
+    "all_wrong": 7,
+    "mixed": 32,
+    "all_correct": 5,
+    "mixed_fraction": 0.7272727272727273,
+    "parsed_answers": 175,
+    "correct_answers": 94,
+    "truncated_answers": 0,
+    "total_answers": 176,
+    "mean_completion_tokens": 90.0340909090909
+  },
+  "requested_updates": 64,
+  "updates": 64,
+  "changed_adapter_tensors": 112,
+  "checkpoints": {
+    "8": "1a054ddc4dcfcd8f6099b3e1ecfe1905987e512a178883561f4098c095258d9d",
+    "32": "7f7bec62c66871ddb6e89c45c6d1fc70b9046b88c7343b08d533e76638c2f9e6",
+    "64": "5d5ed5ef2ae984477cfdba6380486d1aecdb7e82fc83b8d8c5729de57a0df6b5"
+  },
+  "first_mixed_id": "gsm8k-train-04636",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "dtype": "torch.bfloat16",
+  "torch_version": "2.5.1+cu124",
+  "peak_allocated_mib": 4343.57,
+  "seconds": 233.01,
+  "initial_math_sft": {
+    "adapter_sha256": "7ac0a96bec2c151ada45d64a0cf4d6f188893724c37f908425279467edf48be2",
+    "steps": 256,
+    "samples_seen": 512,
+    "train_sha256": "8f3b5a0a9cf8c2c1ee1bcd4cd99a5412ffa9f6c40e0c4d3f6ae37177c39b13e4",
+    "merged_dtype": "torch.bfloat16"
+  }
+}

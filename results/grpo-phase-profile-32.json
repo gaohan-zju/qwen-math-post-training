@@ -1,0 +1,170 @@
+{
+  "training": {
+    "stage": "train",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "dataset": {
+      "dataset": "GSM8K",
+      "source": "https://github.com/openai/grade-school-math",
+      "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+      "license": "MIT",
+      "source_file": "grade_school_math/data/train.jsonl",
+      "source_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "source_total": 7473,
+      "eligible": 7473,
+      "seed": 42,
+      "sets": {
+        "probe": {
+          "count": 64,
+          "sha256": "8dafcd7ccd30f3a1cc18da0f09a71780dea4f5c2e95477bc5f10a5eb05ed22e0"
+        },
+        "train": {
+          "count": 512,
+          "sha256": "034e29520b683c132c9228c66697d9bf7cb83af1863d2aebbd8acfafe8763b10"
+        }
+      }
+    },
+    "seed": 42,
+    "group_size": 4,
+    "answer_format": "explicit",
+    "max_new_tokens": 256,
+    "max_prompts": 256,
+    "settings": {
+      "lr": 5e-06,
+      "beta": 0.02,
+      "clip": 0.2,
+      "updates_per_group": 2,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "lora_targets": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "rollouts": {
+      "groups": 27,
+      "all_wrong": 7,
+      "mixed": 16,
+      "all_correct": 4,
+      "mixed_fraction": 0.5925925925925926,
+      "parsed_answers": 106,
+      "correct_answers": 41,
+      "truncated_answers": 0,
+      "total_answers": 108,
+      "mean_completion_tokens": 93.49074074074075
+    },
+    "requested_updates": 32,
+    "updates": 32,
+    "changed_adapter_tensors": 112,
+    "checkpoints": {
+      "8": "3a73f87ca976e0f0858fc6054e27dd66d3c56e468b7919126975ffa087492ad4",
+      "32": "631e015ff9268c9680b92c6d54fda88b4aef46c204573572afab922bf92a5c30"
+    },
+    "first_mixed_id": "gsm8k-train-04979",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "dtype": "torch.bfloat16",
+    "torch_version": "2.5.1+cu124",
+    "peak_allocated_mib": 4119.32,
+    "seconds": 142.09,
+    "profile": {
+      "method": "wall clock with CUDA synchronization at timed GPU boundaries",
+      "phases": {
+        "rollout": {
+          "seconds": 123.628697,
+          "calls": 27,
+          "wall_fraction": 0.870078
+        },
+        "reward_and_advantage": {
+          "seconds": 0.003002,
+          "calls": 27,
+          "wall_fraction": 2.1e-05
+        },
+        "old_logps": {
+          "seconds": 2.492378,
+          "calls": 16,
+          "wall_fraction": 0.017541
+        },
+        "reference_logps": {
+          "seconds": 2.102221,
+          "calls": 16,
+          "wall_fraction": 0.014795
+        },
+        "policy_forward_backward": {
+          "seconds": 13.640745,
+          "calls": 32,
+          "wall_fraction": 0.096001
+        },
+        "optimizer": {
+          "seconds": 0.140678,
+          "calls": 32,
+          "wall_fraction": 0.00099
+        },
+        "checkpoint": {
+          "seconds": 0.071131,
+          "calls": 2,
+          "wall_fraction": 0.000501
+        }
+      },
+      "unattributed_seconds": 0.0103,
+      "rollout_tokens": 10097,
+      "rollout_tokens_per_second": 81.67
+    },
+    "initial_math_sft": {
+      "adapter_sha256": "7ac0a96bec2c151ada45d64a0cf4d6f188893724c37f908425279467edf48be2",
+      "steps": 256,
+      "samples_seen": 512,
+      "train_sha256": "8f3b5a0a9cf8c2c1ee1bcd4cd99a5412ffa9f6c40e0c4d3f6ae37177c39b13e4",
+      "merged_dtype": "torch.bfloat16"
+    }
+  },
+  "comparison": {
+    "updates": 32,
+    "same_checkpoint_sha256": true,
+    "wall_seconds": 142.09,
+    "peak_allocated_mib": 4119.32,
+    "groups": 27,
+    "mixed_groups": 16,
+    "method": "wall clock with CUDA synchronization at timed GPU boundaries",
+    "phases": {
+      "rollout": {
+        "seconds": 123.628697,
+        "calls": 27,
+        "wall_fraction": 0.870078
+      },
+      "reward_and_advantage": {
+        "seconds": 0.003002,
+        "calls": 27,
+        "wall_fraction": 2.1e-05
+      },
+      "old_logps": {
+        "seconds": 2.492378,
+        "calls": 16,
+        "wall_fraction": 0.017541
+      },
+      "reference_logps": {
+        "seconds": 2.102221,
+        "calls": 16,
+        "wall_fraction": 0.014795
+      },
+      "policy_forward_backward": {
+        "seconds": 13.640745,
+        "calls": 32,
+        "wall_fraction": 0.096001
+      },
+      "optimizer": {
+        "seconds": 0.140678,
+        "calls": 32,
+        "wall_fraction": 0.00099
+      },
+      "checkpoint": {
+        "seconds": 0.071131,
+        "calls": 2,
+        "wall_fraction": 0.000501
+      }
+    },
+    "unattributed_seconds": 0.0103,
+    "rollout_tokens": 10097,
+    "rollout_tokens_per_second": 81.67
+  }
+}
