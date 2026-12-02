@@ -9,7 +9,8 @@ from prepare_holdout import OFFICIAL_TEST_SIZE, normalize
 
 
 def read_rows(path):
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    with path.open(encoding="utf-8") as stream:
+        return [json.loads(line) for line in stream]
 
 
 class ExperimentDataTests(unittest.TestCase):
@@ -51,6 +52,27 @@ class ExperimentDataTests(unittest.TestCase):
                 ids.add(row["id"])
                 questions.add(question)
         self.assertEqual(ids, {f"gsm8k-test-{i:05d}" for i in range(1, OFFICIAL_TEST_SIZE + 1)})
+
+    def test_budget_validation_excludes_training_questions(self):
+        directory = ROOT / "budget_dev"
+        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+        path = directory / "pairs.jsonl"
+        rows = read_rows(path)
+        ids = {row["id"] for row in rows}
+        questions = {normalize(row["question"]) for row in rows}
+        self.assertEqual(len(rows), manifest["count"])
+        self.assertEqual(len(ids), 256)
+        self.assertEqual(len(questions), 256)
+        self.assertEqual(digest(path), manifest["pairs_sha256"])
+        for name, expected_hash in manifest["exclusions_sha256"].items():
+            excluded = ROOT / name
+            self.assertEqual(digest(excluded), expected_hash)
+            for row in read_rows(excluded):
+                question = row["question"] if "question" in row else next(
+                    item["content"] for item in row["messages"] if item["role"] == "user"
+                )
+                self.assertNotIn(row["id"], ids)
+                self.assertNotIn(normalize(question), questions)
 
     def test_preference_data_matches_its_manifests(self):
         ids = {}

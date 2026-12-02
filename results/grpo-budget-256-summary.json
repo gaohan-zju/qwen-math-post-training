@@ -1,0 +1,238 @@
+{
+  "evidence": {
+    "source": "completed driver log",
+    "paired_case_details": false
+  },
+  "training_settings": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "dtype": "torch.bfloat16",
+    "torch_version": "2.5.1+cu124",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "group_size": 4,
+    "answer_format": "explicit",
+    "max_new_tokens": 256,
+    "max_prompts": 512,
+    "settings": {
+      "lr": 5e-06,
+      "beta": 0.02,
+      "clip": 0.2,
+      "updates_per_group": 2,
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "lora_targets": [
+        "q_proj",
+        "v_proj"
+      ]
+    },
+    "initial_math_sft": {
+      "adapter_sha256": "2ef2d85eddea905967b20333cfbbc92641589313802392f559fb08af3153daba",
+      "steps": 1024,
+      "samples_seen": 2048,
+      "train_sha256": "3eae2ff0002d181984b65a12c01dfeffd9431a196ef11237a8dc2e81135265a8",
+      "merged_dtype": "torch.bfloat16"
+    }
+  },
+  "training": {
+    "42": {
+      "updates": 256,
+      "checkpoints": {
+        "8": "42da020fa5936606ff8210d28a802a5ef2623fdb00b714d987d68452fdc9165f",
+        "32": "6227ead183338fa3f9af2e1f5edab8e6a516deae4f05233ada4e347da296da53",
+        "64": "fd4fc8dab46a16553b2ca2930cae246f3260d71894153bd2d04d8c51154b531d",
+        "128": "4381e413ab95a1c934782d81acbf4ce5f4dd5976d02710ee59deac233e75fff5",
+        "256": "a6164838d734fb81c392b40b8260d820918ea5954b0ec2e1b7082193107957d3"
+      },
+      "rollouts": {
+        "groups": 186,
+        "all_wrong": 33,
+        "mixed": 128,
+        "all_correct": 25,
+        "mixed_fraction": 0.6881720430107527,
+        "parsed_answers": 728,
+        "correct_answers": 341,
+        "truncated_answers": 8,
+        "total_answers": 744,
+        "mean_completion_tokens": 93.55779569892474
+      },
+      "seconds": 989.04,
+      "peak_allocated_mib": 4719.17,
+      "changed_adapter_tensors": 112,
+      "step64_matches_previous": true
+    },
+    "43": {
+      "updates": 256,
+      "checkpoints": {
+        "8": "7635e96f913ae1a80e5f12f4b6d042b71fba18bd810d903cb8fa3cb458480e23",
+        "32": "4d79acbee8b339f976ea50191bafb964439e60f70d8dedadacc85ef24aab1a01",
+        "64": "10c1eed4e1b968d5cd3b710d3ef589fec2f42f71bfec08d044c0aceeb3329adf",
+        "128": "f70b56dd635e7a1b6330ac57d3f1eae01b7a72b083e772aff68fa4afb1656e17",
+        "256": "bb0c25c7cdfd53ccb2827564ea1f5297df6b31ae535d43eedf70ebc13812d525"
+      },
+      "rollouts": {
+        "groups": 198,
+        "all_wrong": 38,
+        "mixed": 128,
+        "all_correct": 32,
+        "mixed_fraction": 0.6464646464646465,
+        "parsed_answers": 777,
+        "correct_answers": 393,
+        "truncated_answers": 4,
+        "total_answers": 792,
+        "mean_completion_tokens": 91.21969696969697
+      },
+      "seconds": 1075.13,
+      "peak_allocated_mib": 4564.73,
+      "changed_adapter_tensors": 112,
+      "step64_matches_previous": true
+    }
+  },
+  "validation": {
+    "holdout": {
+      "source": "https://github.com/openai/grade-school-math",
+      "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+      "source_split": "official train",
+      "license": "MIT",
+      "source_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "exclusions_sha256": {
+        "data/train.jsonl": "034e29520b683c132c9228c66697d9bf7cb83af1863d2aebbd8acfafe8763b10",
+        "data/probe.jsonl": "8dafcd7ccd30f3a1cc18da0f09a71780dea4f5c2e95477bc5f10a5eb05ed22e0",
+        "math_sft/train.jsonl": "8f3b5a0a9cf8c2c1ee1bcd4cd99a5412ffa9f6c40e0c4d3f6ae37177c39b13e4",
+        "math_sft_2048/train.jsonl": "3eae2ff0002d181984b65a12c01dfeffd9431a196ef11237a8dc2e81135265a8"
+      },
+      "excluded_unique_ids": 2624,
+      "eligible": 4849,
+      "seed": 20261202,
+      "count": 256,
+      "pairs_sha256": "77d770d98f0280a61521f206a65e1fe8a4fb81a8a549811f9f6b88d53f04fdb0"
+    },
+    "checkpoint_metrics": {
+      "sft2048": {
+        "samples": 256,
+        "correct": 173,
+        "strict_correct": 173,
+        "parsed": 253,
+        "truncated": 3
+      },
+      "seed42-step64": {
+        "samples": 256,
+        "correct": 177,
+        "strict_correct": 177,
+        "parsed": 254,
+        "truncated": 2
+      },
+      "seed42-step128": {
+        "samples": 256,
+        "correct": 175,
+        "strict_correct": 175,
+        "parsed": 253,
+        "truncated": 3
+      },
+      "seed42-step256": {
+        "samples": 256,
+        "correct": 178,
+        "strict_correct": 178,
+        "parsed": 252,
+        "truncated": 3
+      },
+      "seed43-step64": {
+        "samples": 256,
+        "correct": 174,
+        "strict_correct": 174,
+        "parsed": 253,
+        "truncated": 2
+      },
+      "seed43-step128": {
+        "samples": 256,
+        "correct": 177,
+        "strict_correct": 177,
+        "parsed": 254,
+        "truncated": 2
+      },
+      "seed43-step256": {
+        "samples": 256,
+        "correct": 174,
+        "strict_correct": 174,
+        "parsed": 253,
+        "truncated": 3
+      }
+    },
+    "vs_sft_delta_correct": {
+      "seed42-step64": 4,
+      "seed42-step128": 2,
+      "seed42-step256": 5,
+      "seed43-step64": 1,
+      "seed43-step128": 4,
+      "seed43-step256": 1
+    },
+    "vs_step64_delta_correct": {
+      "seed42-step128": -2,
+      "seed42-step256": 1,
+      "seed43-step128": 3,
+      "seed43-step256": 0
+    }
+  },
+  "fixed_test": {
+    "holdout": {
+      "source": "https://github.com/openai/grade-school-math",
+      "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+      "license": "MIT",
+      "split": "test",
+      "source_file": "grade_school_math/data/test.jsonl",
+      "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      "exclusion_train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "eligible": 935,
+      "seed": 2029,
+      "count": 935,
+      "pairs_sha256": "a5d9a809fa3e21ad0a0cc07f854591edae0edcad62692332c82c74f304ca0e7a",
+      "excluded_holdout_sha256": "e0870b6ee63344d2b61fc93d7364921c1b48932ebc87fb03d1ac715b5e2fcf6c"
+    },
+    "checkpoint_metrics": {
+      "sft2048": {
+        "samples": 935,
+        "correct": 565,
+        "strict_correct": 565,
+        "parsed": 919,
+        "truncated": 12
+      },
+      "seed42-step64": {
+        "samples": 935,
+        "correct": 569,
+        "strict_correct": 569,
+        "parsed": 923,
+        "truncated": 9
+      },
+      "seed42-step256": {
+        "samples": 935,
+        "correct": 569,
+        "strict_correct": 569,
+        "parsed": 925,
+        "truncated": 9
+      },
+      "seed43-step64": {
+        "samples": 935,
+        "correct": 561,
+        "strict_correct": 561,
+        "parsed": 924,
+        "truncated": 10
+      },
+      "seed43-step256": {
+        "samples": 935,
+        "correct": 564,
+        "strict_correct": 564,
+        "parsed": 923,
+        "truncated": 10
+      }
+    },
+    "vs_sft_delta_correct": {
+      "seed42-step64": 4,
+      "seed42-step256": 4,
+      "seed43-step64": -4,
+      "seed43-step256": -1
+    },
+    "vs_step64_delta_correct": {
+      "seed42-step256": 0,
+      "seed43-step256": 3
+    }
+  }
+}

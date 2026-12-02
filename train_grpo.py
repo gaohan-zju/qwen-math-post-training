@@ -230,7 +230,7 @@ def run(model, tokenizer, rows, manifest, args, device, sft_start=None):
                 if step <= 2 or step % 8 == 0:
                     print(f"update {step}/{args.steps} | loss={item['loss']:+.5f} | grad_norm={norm:.5f} "
                           f"| sample_kl={item['mean_sample_kl']:.5f}", flush=True)
-                if step in {8, 32, args.steps}:
+                if step in args.save_steps or step == args.steps:
                     with timer.phase("checkpoint"):
                         path = args.run_dir / f"step-{step}"
                         model.save_pretrained(path, safe_serialization=True)
@@ -283,6 +283,8 @@ def main():
     parser.add_argument("--model-dir", type=Path, required=True)
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--steps", type=int, default=8)
+    parser.add_argument("--save-steps", type=int, nargs="+", default=(8, 32),
+                        help="Save adapters at these intermediate steps and at the final step.")
     parser.add_argument("--max-prompts", type=int, default=64)
     parser.add_argument("--max-new-tokens", type=int, default=256)
     parser.add_argument("--answer-format", choices=tuple(ANSWER_PARSERS), default="strict")
@@ -299,6 +301,7 @@ def main():
     if not 1 <= args.max_prompts <= len(rows) or args.group_size < 2 or args.max_new_tokens < 1:
         parser.error("Use a valid prompt budget, at least two completions, and a positive token budget.")
     if (not 1 <= args.steps <= args.max_prompts * args.updates_per_group
+            or any(step < 1 for step in args.save_steps)
             or args.updates_per_group < 1 or not (0 < args.clip < 1 and args.lr > 0 and args.beta >= 0)
             or not all(math.isfinite(value) for value in (args.lr, args.beta, args.clip))):
         parser.error("Invalid training settings or insufficient group budget for the requested updates.")

@@ -13,12 +13,13 @@
 
 在另一批固定 128 题上，四组接续 GRPO 均有提升，净增 1–10 题。935 题复核中只有一组净增，四组变化幅度均在 0.43 个百分点以内。这两档 SFT 预算同时改变了数据量和优化步数。 [128 题报告](results/gsm8k-scaling-seed43-128.json) · [935 题报告](results/gsm8k-remaining-935-summary.json)
 
+- **GRPO 训练预算复核。** 固定 2,048 题 SFT 起点，复现种子 42 和 43 的第 64 步权重，分别继续到 256 步。在同一批 935 道留出题上，正确数分别为 **569 → 569**、**561 → 564**。增加 192 次更新后，两个种子分别净增 0 题和 3 题，未观察到一致的额外收益。 [实验记录](EXPERIMENTS.md#grpo-训练预算复核) · [结果报告](results/grpo-budget-256-summary.json)
 - **训练耗时。** 从同一 512 题 SFT 权重出发，在 RTX 4090 上复跑 32 次 GRPO 更新。同步 CUDA 的分段计时中，rollout 占 142.09 秒的 **87.0%**，生成吞吐为 81.67 token/s。第 8 步和第 32 步适配器哈希与原运行一致。计时包括生成前后的模板、分词和解码。 [计时报告](results/grpo-phase-profile-32.json)
 - **DPO。** 在 256 对 HelpSteer2 训练偏好上做 128 次更新。官方验证集筛出的 63 对中，基座和适配器对人工偏好的排序命中均为 **26/63**。平均 DPO loss 为 0.6931 → 0.7030。 [DPO 实验说明](dpo/README.md) · [验证结果](dpo/results/helpsteer2-validation-summary.json)
 
 ## 训练与评测
 
-数学 SFT 只监督回答及结束 token。接续阶段将 SFT LoRA 合并进 BF16 基座，作为 GRPO 的初始策略和冻结参考，再训练一份新的 LoRA。每道题从当时的策略采样 4 份回答，用最终数值正确性给 0/1 奖励。组内标准化奖励提供相对优势，训练用采样时旧策略 log probability 计算概率比，用固定参考策略计算样本 KL。每个有对有错的组做两次更新，两个种子均完成 64 次更新。 [GRPO 原论文](https://arxiv.org/abs/2402.03300)
+数学 SFT 只监督回答及结束 token。接续阶段将 SFT LoRA 合并进 BF16 基座，作为 GRPO 的初始策略和冻结参考，再训练一份新的 LoRA。每道题从当时的策略采样 4 份回答，用最终数值正确性给 0/1 奖励。组内标准化奖励提供相对优势，训练用采样时旧策略 log probability 计算概率比，用固定参考策略计算样本 KL。每个有对有错的组做两次更新。训练预算复核使用两个种子，各自保存 64、128 和 256 步检查点。 [GRPO 原论文](https://arxiv.org/abs/2402.03300)
 
 训练题、采样观察题和评测题做了去重与切分校验。935 道题另外排除三批已经用于项目评测的 128 道题。逐题报告保存修复和回退，评测前核对适配器 SHA-256。 [实验记录与奖励规则](EXPERIMENTS.md) · [935 题切分清单](remaining_holdout/manifest.json)
 
@@ -63,6 +64,18 @@ python -u verify_remaining_holdout.py --model-dir "$MODEL"
 
 `run_scaling.py` 和后续脚本可复用完整的训练及评测。大留出集评测逐组保存预测，完成后在 `runs/gsm8k-remaining-holdout/summary.json` 查看六组结果。
 
+### 延长 GRPO 至 256 步
+
+如果 `runs/math-sft-1024` 还没有生成，先用 `math_sft_2048` 做 1,024 次 SFT 更新。接着用同一份权重运行双种子 GRPO 及两轮评测。
+
+```bash
+python -u train_math_sft.py --model-dir "$MODEL" --data-dir math_sft_2048 \
+  --steps 1024 --run-dir runs/math-sft-1024
+python -u run_grpo_budget.py --model-dir "$MODEL" --sft-run runs/math-sft-1024
+```
+
+结果写入 `runs/grpo-update-budget-v1/summary.json`。脚本可复用同一协议下已完成的运行和逐模型预测，并报告历史第 64 步权重哈希是否一致。
+
 ### DPO 训练与验证
 
 ```bash
@@ -90,6 +103,7 @@ python summarize_grpo_profile.py --original runs/math-sft-grpo-64/report.json \
 | [train_grpo.py](train_grpo.py) | rollout、组内优势、策略裁剪、KL、阶段计时 |
 | [math_data.py](math_data.py) 与 [audit_rewards.py](audit_rewards.py) | 数值判分、固定回答的奖励规则复核 |
 | [verify_scaling.py](verify_scaling.py) 与 [verify_remaining_holdout.py](verify_remaining_holdout.py) | 固定权重校验、逐题对照、留出集评测 |
+| [run_grpo_budget.py](run_grpo_budget.py) | 双种子连续训练、64/128/256 步检查点对照、奖励与 KL 分段统计 |
 | [dpo/train_dpo.py](dpo/train_dpo.py) | 回答 log probability、DPO margin 和成对训练损失 |
 
 ## 数据与模型来源
